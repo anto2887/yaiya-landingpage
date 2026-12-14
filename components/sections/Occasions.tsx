@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { CONVENIENCE_ICONS } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/swipe";
 import { OCCASION_OPTIONS, site } from "@/content/site";
 import { WaveTop } from "@/components/ui/WaveTop";
 
@@ -18,17 +19,19 @@ export function Occasions() {
       <Container>
         <SectionHeading id="occasions-heading" title={occasions.heading} sub={occasions.body} />
 
-        {/* Mobile: stacked. Tablet and up: three columns. */}
+        {/* Mobile: a sideways swipe row, to shorten the page. Tablet and up: three columns. */}
         <ul
           aria-label={occasions.scrollerLabel}
-          className="grid grid-cols-1 gap-grid sm:grid-cols-3"
+          data-swipe
+          tabIndex={0}
+          className={`${SWIPE_ROW} gap-grid sm:grid sm:grid-cols-3`}
         >
           {occasions.personas.map((p, i) => (
             <li
               key={p.id}
               data-reveal
               style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
-              className="group flex flex-col overflow-hidden rounded-card border border-line bg-paper transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-24px_rgb(58_20_64/0.35)]"
+              className={`${SWIPE_ITEM} group flex flex-col overflow-hidden rounded-card border border-line bg-paper transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-24px_rgb(58_20_64/0.35)]`}
             >
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image

@@ -327,6 +327,14 @@
       transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
+  /* Cards in a phone swipe row (components/ui/swipe.ts) are clipped by the row, so they would
+     only fade in once swiped into view. Show them with the row instead. */
+  @media (width < 640px) {
+    html.js [data-swipe] > [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
   html.js [data-reveal][data-revealed] {
     opacity: 1;
     transform: none;

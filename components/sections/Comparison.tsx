@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/swipe";
 import { WaveTop } from "@/components/ui/WaveTop";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/content/site";
@@ -102,14 +103,15 @@ export function Comparison() {
           </table>
         </div>
 
-        {/* Phones and tablets: one card per row, YAIYA first. No sideways scrolling. */}
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden" aria-label={comparison.caption}>
+        {/* Phones: one card per row, YAIYA first, in a sideways swipe row to shorten the page.
+            Tablets: the same cards in two columns. */}
+        <ul data-swipe tabIndex={0} className={`${SWIPE_ROW} gap-3 sm:grid sm:grid-cols-2 lg:hidden`} aria-label={comparison.caption}>
           {comparison.rows.map((r, ri) => (
             <li
               key={r.id}
               data-reveal
               style={{ "--reveal-delay": `${(ri % 2) * 80}ms` } as React.CSSProperties}
-              className="rounded-card bg-white p-4"
+              className={`${SWIPE_ITEM} rounded-card bg-white p-4`}
             >
               <p className="type-eyebrow text-eyebrow">{r.label}</p>
               <div className="mt-2 rounded-small bg-highlight p-3">
