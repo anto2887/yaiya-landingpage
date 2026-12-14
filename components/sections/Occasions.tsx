@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { CONVENIENCE_ICONS } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/swipe";
+import { SwipeDots } from "@/components/ui/SwipeDots";
 import { OCCASION_OPTIONS, site } from "@/content/site";
 import { WaveTop } from "@/components/ui/WaveTop";
 
@@ -62,6 +63,7 @@ export function Occasions() {
             </li>
           ))}
         </ul>
+        <SwipeDots count={occasions.personas.length} />
 
         <ul className="mt-6 grid grid-cols-1 gap-grid sm:grid-cols-3">
           {occasions.conveniences.map((c, i) => {

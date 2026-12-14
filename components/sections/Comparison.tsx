@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/swipe";
+import { SwipeDots } from "@/components/ui/SwipeDots";
 import { WaveTop } from "@/components/ui/WaveTop";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/content/site";
@@ -133,6 +134,7 @@ export function Comparison() {
             </li>
           ))}
         </ul>
+        <SwipeDots count={comparison.rows.length} />
         <p className="mt-3 text-[12px] leading-snug text-muted lg:hidden">
           {others.map((c) => `${c.name}: ${c.kind.toLowerCase()}`).join(" · ")}
         </p>
