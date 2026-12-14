@@ -27,7 +27,7 @@ const THEME: Record<string, { Icon: IconComponent; soft: string; dot: string }> 
   energy: { Icon: Coffee, soft: "bg-mango-goji", dot: "bg-mango" },
 };
 
-/** WAI-ARIA tabs pattern with automatic activation. Pills on phones, a side menu on desktop. */
+/** WAI-ARIA tabs pattern with automatic activation. A sideways-scrolling row of pills on phones and tablets, a side menu on desktop. */
 export function IngredientTabs({ content }: IngredientTabsProps) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -37,6 +37,8 @@ export function IngredientTabs({ content }: IngredientTabsProps) {
 
   function select(i: number) {
     setActive(i);
+    // Phones: bring a pill that is half off the edge fully into view.
+    refs.current[i]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     track("ingredient_tab_selected", { tab: content.tabs[i].id });
   }
 
@@ -66,7 +68,7 @@ export function IngredientTabs({ content }: IngredientTabsProps) {
       <h3 className="mt-2 type-h2 text-ink lg:text-[34px]">{content.heading}</h3>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[250px_1fr] lg:gap-8">
-        <div role="tablist" aria-label={content.heading} className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-1.5">
+        <div role="tablist" aria-label={content.heading} className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0 lg:gap-1.5">
           {content.tabs.map((t, i) => {
             const selected = i === active;
             const { Icon, soft } = THEME[t.id];
@@ -84,7 +86,7 @@ export function IngredientTabs({ content }: IngredientTabsProps) {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(i)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className={`group/tab inline-flex min-h-11 items-center gap-2.5 rounded-pill border-2 py-1 pr-4 pl-1.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 motion-safe:active:scale-95 lg:min-h-14 lg:rounded-small lg:pr-3 lg:text-[15px] ${
+                className={`group/tab inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-pill border-2 py-1 pr-4 pl-1.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 motion-safe:active:scale-95 lg:min-h-14 lg:rounded-small lg:pr-3 lg:text-[15px] ${
                   selected ? "border-berry bg-berry text-white" : "border-line bg-white text-ink hover:border-berry/50"
                 }`}
               >
