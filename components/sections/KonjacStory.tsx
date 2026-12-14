@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HandNote } from "@/components/ui/HandNote";
+import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/swipe";
+import { SwipeDots } from "@/components/ui/SwipeDots";
 import { site } from "@/content/site";
 import { WaveTop } from "@/components/ui/WaveTop";
 import { Wobbie } from "@/components/Wobbie";
@@ -56,8 +58,14 @@ export function KonjacStory() {
           />
         </div>
 
-        {/* More of the story: heritage, the fiber behind the wobble, and why it's in YAIYA. */}
-        <ul className="mt-6 grid grid-cols-1 gap-grid sm:grid-cols-2 lg:grid-cols-3">
+        {/* More of the story: heritage, the fiber behind the wobble, and why it's in YAIYA.
+            Phones: a sideways swipe row. Tablet: two columns. Desktop: three. */}
+        <ul
+          data-swipe
+          tabIndex={0}
+          aria-labelledby="story-heading"
+          className={`${SWIPE_ROW} mt-6 gap-grid sm:grid sm:grid-cols-2 lg:grid-cols-3`}
+        >
           {story.heritage.map((h, i) => {
             const { Icon, tint } = HERITAGE[h.id];
             return (
@@ -65,7 +73,7 @@ export function KonjacStory() {
                 key={h.id}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-                className="jelly rounded-card bg-white p-5 lg:p-6"
+                className={`${SWIPE_ITEM} jelly rounded-card bg-white p-5 lg:p-6`}
               >
                 <span aria-hidden className={`flex size-12 items-center justify-center rounded-full text-berry ${tint}`}>
                   <Icon strokeWidth={1.75} className="size-6" />
@@ -79,7 +87,7 @@ export function KonjacStory() {
           <li
             data-reveal
             style={{ "--reveal-delay": "180ms" } as React.CSSProperties}
-            className="jelly relative overflow-hidden rounded-card bg-ink p-5 text-white sm:col-span-2 lg:col-span-1 lg:p-6"
+            className={`${SWIPE_ITEM} jelly relative overflow-hidden rounded-card bg-ink p-5 text-white sm:col-span-2 lg:col-span-1 lg:p-6`}
           >
             <span aria-hidden className="absolute -top-10 -right-10 size-40 rounded-full bg-berry/40 blur-2xl" />
             <span aria-hidden className="relative flex size-12 items-center justify-center rounded-full bg-white/15 text-mango">
@@ -90,6 +98,7 @@ export function KonjacStory() {
             <p className="relative mt-2 type-small text-white/85">{story.fiber.line}</p>
           </li>
         </ul>
+        <SwipeDots count={story.heritage.length + 1} />
 
         {/* Between meals: the moment konjac jelly is made for (C-27). */}
         <div
